@@ -1,86 +1,62 @@
-# API Test Suite — JSONPlaceholder `/posts`
+# Posts API Test Suite
 
-Automated test suite for the [JSONPlaceholder](https://jsonplaceholder.typicode.com) `/posts` API endpoint, built with **Python 3** and **pytest**.
+This is a test automation suite for the JSONPlaceholder `/posts` endpoint, built with Python and pytest.
 
----
+## Architecture
 
-## What's Tested
+I structured the framework into distinct layers to keep the code DRY and ensure the test files stay clean and easy to read:
 
-| Module                | Endpoint                               | Coverage                                                                   |
-| --------------------- | -------------------------------------- | -------------------------------------------------------------------------- |
-| `test_get_posts.py`   | `GET /posts`, `GET /posts/{id}`        | List retrieval, single resource, schema validation, query-string filtering |
-| `test_create_post.py` | `POST /posts`                          | 201 status, echoed payload, auto-generated id                              |
-| `test_update_post.py` | `PUT /posts/{id}`, `PATCH /posts/{id}` | Full & partial updates, id preservation                                    |
-| `test_delete_post.py` | `DELETE /posts/{id}`                   | 200 status, empty response body                                            |
-| `test_negative.py`    | Various                                | 404 for non-existent resource, invalid id format, empty payload            |
-
----
-
-## Prerequisites
-
-- **Python 3.10+**
-- **pip** (comes with Python)
-
----
+- **Config (`config/config.py`)**: Holds the base URL and environment settings.
+- **Transport (`utils/api_client.py`)**: A generic HTTP client wrapper around `requests` that manages sessions and raw API calls.
+- **API Wrapper (`api/posts_api.py`)**: Domain-specific methods (like `get_all_posts()` or `create_post()`). Tests only ever call this layer, completely decoupling them from the underlying HTTP mechanics.
+- **Fixtures (`conftest.py`)**: Shared test data and session-scoped setup, including an auto-generated text report for every run.
 
 ## Setup
 
+You'll need Python 3 installed.
+
+1. Create and activate a virtual environment:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+2. Install the necessary dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## Running the Tests
+
+To run the entire suite, just use:
+
 ```bash
-# 1. Clone / navigate to the project
-cd test-suite
-
-# 2. Create a virtual environment (recommended)
-python3 -m venv .venv
-source .venv/bin/activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-```
-
----
-
-## Running Tests
-
-```bash
-# Run all tests with verbose output
 pytest -v
-
-# Run a specific test file
-pytest tests/test_get_posts.py -v
-
-# Run a specific test class or method
-pytest tests/test_get_posts.py::TestGetPosts::test_post_schema -v
-
-# Generate an HTML report
-pytest -v --html=report.html --self-contained-html
 ```
 
----
+Or you can run a specific file if you're debugging:
 
-## Project Structure
-
-```
-test-suite/
-├── README.md               # ← You are here
-├── requirements.txt        # Python dependencies
-├── conftest.py             # Shared pytest fixtures
-├── utils/
-│   ├── __init__.py
-│   └── api_client.py       # Reusable HTTP client for /posts
-└── tests/
-    ├── __init__.py
-    ├── test_get_posts.py    # GET tests
-    ├── test_create_post.py  # POST tests
-    ├── test_update_post.py  # PUT / PATCH tests
-    ├── test_delete_post.py  # DELETE tests
-    └── test_negative.py     # Negative / edge-case tests
+```bash
+pytest tests/test_negative.py -v
 ```
 
----
+### Test Results
 
-## Design Decisions
+Every time you run `pytest`, a custom hook in `conftest.py` automatically generates a timestamped text report in the `test_results/` folder (e.g., `test_results/2026-03-04_13-58-57.txt`). This makes it super easy to track historical logs in CI or locally.
 
-- **Centralised API client** (`utils/api_client.py`) — all HTTP logic lives in one place; tests only assert on responses.
-- **Session-scoped client** — reuses a single TCP connection across all tests for speed.
-- **One file per CRUD verb** — easy to locate tests by operation; scales naturally as coverage grows.
-- **pytest** chosen over unittest for its concise assertion syntax, powerful fixtures, and rich plugin ecosystem.
+If you prefer a visual report, you can also generate an HTML version:
+
+```bash
+pytest --html=report.html --self-contained-html
+```
+
+## What's Covered
+
+I prioritized comprehensive CRUD coverage and common negative scenarios:
+
+- **GET**: Full list retrieval, individual ID lookup, query filtering, and strict schema validation.
+- **POST**: Validation of successful creation, auto-generated IDs, and echoed payloads.
+- **PUT/PATCH**: Full object replacement vs partial field updates.
+- **DELETE**: Validating resource removal and proper response format.
+- **Negative Cases**: 404 handling on non-existent endpoints, invalid ID formatting, and empty POST payload behavior.

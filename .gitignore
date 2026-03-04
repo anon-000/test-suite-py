@@ -16,6 +16,9 @@ build/
 report.html
 assets/
 
+# Test results
+# test_results/
+
 # IDE
 .vscode/
 .idea/

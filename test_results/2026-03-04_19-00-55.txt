@@ -1,0 +1,36 @@
+Test Run: 2026-03-04 19:00:55
+Total: 29  |  Passed: 29  |  Failed: 0  |  Skipped: 0
+
++-----+-----------------------------------------------------------------------------------------+--------+----------+
+| No. | Test Name                                                                               | Status | Duration |
++-----+-----------------------------------------------------------------------------------------+--------+----------+
+| 1   | tests/test_create_post.py::TestCreatePost::test_create_post_returns_201                 | PASSED | 0.7625s  |
+| 2   | tests/test_create_post.py::TestCreatePost::test_create_post_echoes_title                | PASSED | 0.2266s  |
+| 3   | tests/test_create_post.py::TestCreatePost::test_create_post_echoes_body                 | PASSED | 0.3052s  |
+| 4   | tests/test_create_post.py::TestCreatePost::test_create_post_echoes_user_id              | PASSED | 0.2731s  |
+| 5   | tests/test_create_post.py::TestCreatePost::test_create_post_assigns_id                  | PASSED | 0.3263s  |
+| 6   | tests/test_delete_post.py::TestDeletePost::test_delete_returns_200                      | PASSED | 0.2253s  |
+| 7   | tests/test_delete_post.py::TestDeletePost::test_delete_returns_empty_body               | PASSED | 0.2251s  |
+| 8   | tests/test_get_post_by_id.py::TestGetPostById::test_get_post_by_id_returns_200          | PASSED | 0.0196s  |
+| 9   | tests/test_get_post_by_id.py::TestGetPostById::test_get_post_by_id_has_correct_id       | PASSED | 0.0183s  |
+| 10  | tests/test_get_post_by_id.py::TestGetPostById::test_get_post_contains_all_fields        | PASSED | 0.0197s  |
+| 11  | tests/test_get_posts.py::TestGetPosts::test_get_all_posts_returns_200                   | PASSED | 0.0187s  |
+| 12  | tests/test_get_posts.py::TestGetPosts::test_get_all_posts_returns_list                  | PASSED | 0.0191s  |
+| 13  | tests/test_get_posts.py::TestGetPosts::test_get_all_posts_default_count                 | PASSED | 0.0169s  |
+| 14  | tests/test_get_posts.py::TestGetPosts::test_post_schema                                 | PASSED | 0.0179s  |
+| 15  | tests/test_get_posts.py::TestGetPosts::test_get_posts_filtered_by_user_id               | PASSED | 0.0211s  |
+| 16  | tests/test_get_posts.py::TestGetPosts::test_response_content_type_is_json               | PASSED | 0.0192s  |
+| 17  | tests/test_get_posts.py::TestGetPosts::test_get_all_posts_responds_within_threshold     | PASSED | 0.0171s  |
+| 18  | tests/test_get_posts.py::TestGetPosts::test_get_valid_post_ids[1]                       | PASSED | 0.0160s  |
+| 19  | tests/test_get_posts.py::TestGetPosts::test_get_valid_post_ids[50]                      | PASSED | 0.0180s  |
+| 20  | tests/test_get_posts.py::TestGetPosts::test_get_valid_post_ids[100]                     | PASSED | 0.0172s  |
+| 21  | tests/test_negative.py::TestNegativeCases::test_get_nonexistent_post_returns_404        | PASSED | 0.0167s  |
+| 22  | tests/test_negative.py::TestNegativeCases::test_get_nonexistent_post_returns_empty_body | PASSED | 0.0158s  |
+| 23  | tests/test_negative.py::TestNegativeCases::test_get_post_with_invalid_id_format         | PASSED | 0.0176s  |
+| 24  | tests/test_negative.py::TestNegativeCases::test_create_post_with_empty_payload          | PASSED | 0.2527s  |
+| 25  | tests/test_update_post.py::TestUpdatePost::test_put_returns_200                         | PASSED | 0.7923s  |
+| 26  | tests/test_update_post.py::TestUpdatePost::test_put_updates_title                       | PASSED | 0.2454s  |
+| 27  | tests/test_update_post.py::TestUpdatePost::test_put_preserves_id                        | PASSED | 0.3116s  |
+| 28  | tests/test_update_post.py::TestPatchPost::test_patch_returns_200                        | PASSED | 0.3038s  |
+| 29  | tests/test_update_post.py::TestPatchPost::test_patch_updates_only_specified_field       | PASSED | 0.3036s  |
++-----+-----------------------------------------------------------------------------------------+--------+----------+

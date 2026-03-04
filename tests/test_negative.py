@@ -2,7 +2,10 @@
 Negative tests — verify the API handles invalid requests gracefully.
 """
 
+import pytest
 
+
+@pytest.mark.negative
 class TestNegativeCases:
 
     def test_get_nonexistent_post_returns_404(self, api):

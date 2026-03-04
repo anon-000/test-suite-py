@@ -2,7 +2,7 @@
 Tests for GET /posts/{id} — single resource retrieval.
 """
 
-POST_SCHEMA_KEYS = {"userId", "id", "title", "body"}
+from utils.constants import POST_SCHEMA_KEYS
 
 
 class TestGetPostById:
